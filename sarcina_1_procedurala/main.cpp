@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -40,6 +41,30 @@ double integrala_trapeze(double a, double b, int n) {
     return (h / 2.0) * suma;
 }
 
+void afiseaza_rezultat(double a, double b, int n, double rezultat) {
+    cout << "Интеграл (x^2 + 1) dx на [" << a << ", " << b << "] при n = " << setw(4) << n
+         << " -> " << fixed << setprecision(6) << rezultat << "\n";
+}
+
 int main() {
+    double a = 0.0;
+    double b = 0.0;
+    int n = 0;
+
+    cout << "Вычисление определённого интеграла функции f(x) = x^2 + 1 методом трапеций\n\n";
+
+    citeste_date(a, b, n);
+
+    cout << "\nРезультат для введённого n:\n";
+    double rez_user = integrala_trapeze(a, b, n);
+    afiseaza_rezultat(a, b, n, rez_user);
+
+    cout << "\nИсследование сходимости:\n";
+    int valori_n[] = {10, 100, 1000};
+    for (int i = 0; i < 3; ++i) {
+        double rez = integrala_trapeze(a, b, valori_n[i]);
+        afiseaza_rezultat(a, b, valori_n[i], rez);
+    }
+
     return 0;
 }
