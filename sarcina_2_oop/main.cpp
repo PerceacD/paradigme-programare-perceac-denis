@@ -33,10 +33,26 @@ public:
 
     void afiseaza() const {
         cout << fixed << setprecision(2);
-        if (b >= 0.0) {
-            cout << a << " + " << b << "i";
-        } else {
-            cout << a << " - " << (-b) << "i";
+
+        if (a == 0.0 && b == 0.0) {
+            cout << 0.0;
+            return;
+        }
+
+        if (a != 0.0) {
+            cout << a;
+        }
+
+        if (b != 0.0) {
+            if (a != 0.0) {
+                if (b > 0.0) {
+                    cout << " + " << b << "i";
+                } else {
+                    cout << " - " << (-b) << "i";
+                }
+            } else {
+                cout << b << "i";
+            }
         }
     }
 };
