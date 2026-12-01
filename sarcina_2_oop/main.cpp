@@ -20,6 +20,16 @@ public:
         return NumarComplex(a, -b);
     }
 
+    NumarComplex aduna(const NumarComplex& alt) const {
+        return NumarComplex(a + alt.a, b + alt.b);
+    }
+
+    NumarComplex inmulteste(const NumarComplex& alt) const {
+        double real_nou = a * alt.a - b * alt.b;
+        double imag_nou = a * alt.b + b * alt.a;
+        return NumarComplex(real_nou, imag_nou);
+    }
+
     void afiseaza() const {
         cout << fixed << setprecision(2);
         if (b >= 0.0) {
