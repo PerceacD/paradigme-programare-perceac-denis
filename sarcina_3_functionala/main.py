@@ -27,10 +27,19 @@ def suma_inverselor_patratelor(patrate):
     return reduce(lambda acc, val: acc + val, inverse, 0.0)
 
 def main():
-    patrate = lista_patratelor(16)
-    print("Квадраты до 16:", patrate)
-    print("S(16) =", f"{suma_inverselor_patratelor(patrate):.6f}")
-    print("2^4 =", f"{putere(2, 4)}")
+    print("1. Сумма обратных квадратов")
+    n = int(input("Введите N: "))
+
+    patrate = lista_patratelor(n)
+    suma = suma_inverselor_patratelor(patrate)
+
+    print(f"S({n}) = {suma:.6f}")
+
+    print("\n2. Возведение в степень")
+    x = float(input("Введите основание x: "))
+    stepen = int(input("Введите показатель степени n: "))
+
+    print(f"{x}^{stepen} = {putere(x, stepen)}")
 
 if __name__ == "__main__":
     main()
