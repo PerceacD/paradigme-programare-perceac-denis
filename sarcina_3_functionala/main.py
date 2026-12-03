@@ -33,6 +33,10 @@ def main():
     patrate = lista_patratelor(n)
     suma = suma_inverselor_patratelor(patrate)
 
+    slagaeme = tuple(map(lambda x: f"1/{x}", patrate))
+
+    print("Полные квадраты:", ", ".join(map(str, patrate)) if patrate else "нет")
+    print("Слагаемые:", " + ".join(slagaeme) if slagaeme else "0")
     print(f"S({n}) = {suma:.6f}")
 
     print("\n2. Возведение в степень")
