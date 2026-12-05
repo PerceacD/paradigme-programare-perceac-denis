@@ -22,44 +22,47 @@ Sub AnalizaFunctie()
         Exit Sub
     End If
 
-    If a > b Then
-        MsgBox "Limita stanga a nu trebuie sa depaseasca limita dreapta b.", vbExclamation
-        Exit Sub
-    End If
+    ws.Range("D2:E1000").ClearContents
+    ws.Range("D2:E1000").Interior.ColorIndex = xlNone
+    ws.Range("A5:B9").ClearContents
 
-    ws.Range("D1:E1000").ClearContents
-    ws.Range("B5:B9").ClearContents
     ws.Range("D1").Value = "x"
     ws.Range("E1").Value = "f(x)"
 
+    k = 0
     r = 2
-    ultimulRand = 1
 
-    For k = 0 To Int((b - a) / h + 0.000000001)
-        x = a + k * h
-        If x > b + 0.000000001 Then Exit For
+    Do
+        x = Round(a + k * h, 10)
+        If x > b + 0.000000001 Then Exit Do
 
-        ws.Cells(r, 4).Value = x
-        ws.Cells(r, 5).Formula = "=D" & r & "^2-4*D" & r & "+3"
+        ws.Range("D" & r).Value = x
+        ws.Range("E" & r).Formula = "=D" & r & "^2 - 4*D" & r & " + 3"
 
-        ultimulRand = r
+        If Abs(ws.Range("E" & r).Value) < 0.000000001 Then
+            ws.Range("E" & r).Interior.Color = RGB(198, 239, 206)
+        End If
+
+        k = k + 1
         r = r + 1
-    Next k
+    Loop
 
-    If ultimulRand < 2 Then Exit Sub
+    ultimulRand = r - 1
 
-    ws.Range("A5").Value = "Valoarea minima"
-    ws.Range("B5").Formula = "=MIN(E2:E" & ultimulRand & ")"
+    If ultimulRand >= 2 Then
+        ws.Range("A5").Value = "Valoarea minima"
+        ws.Range("B5").Formula = "=MIN(E2:E" & ultimulRand & ")"
 
-    ws.Range("A6").Value = "Valoarea maxima"
-    ws.Range("B6").Formula = "=MAX(E2:E" & ultimulRand & ")"
+        ws.Range("A6").Value = "Valoarea maxima"
+        ws.Range("B6").Formula = "=MAX(E2:E" & ultimulRand & ")"
 
-    ws.Range("A7").Value = "Media valorilor"
-    ws.Range("B7").Formula = "=AVERAGE(E2:E" & ultimulRand & ")"
+        ws.Range("A7").Value = "Media valorilor"
+        ws.Range("B7").Formula = "=AVERAGE(E2:E" & ultimulRand & ")"
 
-    ws.Range("A8").Value = "Valori pozitive"
-    ws.Range("B8").Formula = "=COUNTIF(E2:E" & ultimulRand & ","">0"")"
+        ws.Range("A8").Value = "Valori pozitive"
+        ws.Range("B8").Formula = "=COUNTIF(E2:E" & ultimulRand & ", "">0"")"
 
-    ws.Range("A9").Value = "Numarul de radacini"
-    ws.Range("B9").Formula = "=COUNTIF(E2:E" & ultimulRand & ", 0)"
+        ws.Range("A9").Value = "Numarul de radacini"
+        ws.Range("B9").Formula = "=COUNTIF(E2:E" & ultimulRand & ", 0)"
+    End If
 End Sub
