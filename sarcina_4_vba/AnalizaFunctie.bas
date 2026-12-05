@@ -13,6 +13,16 @@ Sub AnalizaFunctie()
 
     Set ws = ActiveSheet
 
+    If IsEmpty(ws.Range("B1").Value) Or IsEmpty(ws.Range("B2").Value) Or IsEmpty(ws.Range("B3").Value) Then
+        MsgBox "Completati toate valorile de intrare (a, b, h) in B1:B3.", vbExclamation
+        Exit Sub
+    End If
+
+    If Not IsNumeric(ws.Range("B1").Value) Or Not IsNumeric(ws.Range("B2").Value) Or Not IsNumeric(ws.Range("B3").Value) Then
+        MsgBox "Valorile din B1:B3 trebuie sa fie numerice.", vbExclamation
+        Exit Sub
+    End If
+
     a = CDbl(ws.Range("B1").Value)
     b = CDbl(ws.Range("B2").Value)
     h = CDbl(ws.Range("B3").Value)
@@ -22,12 +32,18 @@ Sub AnalizaFunctie()
         Exit Sub
     End If
 
+    If a > b Then
+        MsgBox "Limita inferioara a trebuie sa fie mai mica sau egala cu b.", vbExclamation
+        Exit Sub
+    End If
+
     ws.Range("D2:E1000").ClearContents
     ws.Range("D2:E1000").Interior.ColorIndex = xlNone
     ws.Range("A5:B9").ClearContents
 
     ws.Range("D1").Value = "x"
     ws.Range("E1").Value = "f(x)"
+    ws.Range("D1:E1").Font.Bold = True
 
     k = 0
     r = 2
@@ -64,5 +80,9 @@ Sub AnalizaFunctie()
 
         ws.Range("A9").Value = "Numarul de radacini"
         ws.Range("B9").Formula = "=COUNTIF(E2:E" & ultimulRand & ", 0)"
+
+        ws.Range("A5:A9").Font.Bold = True
     End If
+
+    ws.Columns("A:E").AutoFit
 End Sub
